@@ -3,7 +3,7 @@ import {
     aplicarTemaGuardat, canviarTema,
     guardarUltimDestinatari, preomplirUltimDestinatari,
     guardarCartaEnProces, recuperarCartaEnProces
-} from '../script.js';
+} from '../js/dom.js';
 
 
 beforeEach(() => {

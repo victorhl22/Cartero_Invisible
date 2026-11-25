@@ -3,192 +3,72 @@
     "remitent": "Carter Anònim",
     "destinatari": "alguien posiblemente",
     "contingut": "Aquesta carta s'acaba de crear dinàmicament!",
+    "personatge": "",
+    "usuari_id": "user_q8db9i1f",
     "id": 1
   },
   {
-    "id": 2,
-    "remitent": "Nou",
-    "destinatari": "Nou",
-    "contingut": "Nou"
+    "remitent": "Carter Anònim",
+    "destinatari": "alguien posiblemente",
+    "contingut": "Aquesta carta s'acaba de crear dinàmicament!",
+    "personatge": "",
+    "usuari_id": "user_q8db9i1f",
+    "id": 2
   },
   {
     "remitent": "Carter Anònim",
     "destinatari": "alguien posiblemente",
     "contingut": "Aquesta carta s'acaba de crear dinàmicament!",
-    "id": 4
+    "personatge": "",
+    "usuari_id": "user_q8db9i1f",
+    "id": 3
   },
   {
-    "remitent": "victor",
-    "destinatari": "raul",
-    "contingut": "es una prueba",
+    "remitent": "Carter Anònim",
+    "destinatari": "alguien posiblemente",
+    "contingut": "Aquesta carta s'acaba de crear dinàmicament!",
+    "personatge": "",
+    "usuari_id": "user_q8db9i1f",
     "id": 4
   },
   {
     "remitent": "Carter Anònim",
     "destinatari": "alguien posiblemente",
     "contingut": "Aquesta carta s'acaba de crear dinàmicament!",
-    "usuari_id": "user_3u2qc5tw",
+    "personatge": "",
+    "usuari_id": "user_q8db9i1f",
     "id": 5
   },
   {
     "remitent": "Carter Anònim",
     "destinatari": "alguien posiblemente",
     "contingut": "Aquesta carta s'acaba de crear dinàmicament!",
-    "usuari_id": "user_3u2qc5tw",
-    "id": 6
-  },
-  {
-    "remitent": "Carter Anònim",
-    "destinatari": "alguien posiblemente",
-    "contingut": "Aquesta carta s'acaba de crear dinàmicament!",
-    "usuari_id": "user_3u2qc5tw",
-    "id": 7
-  },
-  {
-    "remitent": "Carter Anònim",
-    "destinatari": "alguien posiblemente",
-    "contingut": "Aquesta carta s'acaba de crear dinàmicament!",
-    "usuari_id": "user_3u2qc5tw",
+    "personatge": "",
+    "usuari_id": "user_q8db9i1f",
     "id": 8
   },
   {
-    "remitent": "Test",
-    "destinatari": "Test",
-    "contingut": "Test",
-    "usuari_id": null,
+    "remitent": "Carter Anònim",
+    "destinatari": "alguien posiblemente",
+    "contingut": "Aquesta carta s'acaba de crear dinàmicament!",
+    "personatge": "",
+    "usuari_id": "user_qfaqpjr1",
     "id": 9
   },
   {
-    "remitent": "Pau",
-    "destinatari": "Anna",
-    "contingut": "Hola Anna!",
-    "usuari_id": null,
+    "remitent": "Carter Anònim",
+    "destinatari": "alguien posiblemente",
+    "contingut": "Aquesta carta s'acaba de crear dinàmicament!",
+    "personatge": "",
+    "usuari_id": "user_qfaqpjr1",
     "id": 10
   },
   {
-    "remitent": "Test",
-    "destinatari": "Test",
-    "contingut": "Test",
-    "usuari_id": null,
+    "remitent": "Carter Anònim",
+    "destinatari": "alguien posiblemente",
+    "contingut": "Aquesta carta s'acaba de crear dinàmicament!",
+    "personatge": "",
+    "usuari_id": "user_02h5t4yu",
     "id": 11
-  },
-  {
-    "remitent": "Pau",
-    "destinatari": "Anna",
-    "contingut": "Hola",
-    "usuari_id": null,
-    "id": 12
-  },
-  {
-    "remitent": "Test",
-    "destinatari": "Test",
-    "contingut": "Test",
-    "usuari_id": null,
-    "id": 13
-  },
-  {
-    "remitent": "Pau",
-    "destinatari": "Anna",
-    "contingut": "Hola Anna!",
-    "usuari_id": null,
-    "id": 14
-  },
-  {
-    "remitent": "Test",
-    "destinatari": "Test",
-    "contingut": "Test",
-    "usuari_id": null,
-    "id": 15
-  },
-  {
-    "remitent": "Pau",
-    "destinatari": "Anna",
-    "contingut": "Hola",
-    "usuari_id": null,
-    "id": 16
-  },
-  {
-    "remitent": "Test",
-    "destinatari": "Test",
-    "contingut": "Test",
-    "usuari_id": null,
-    "id": 17
-  },
-  {
-    "remitent": "Pau",
-    "destinatari": "Anna",
-    "contingut": "Hola Anna!",
-    "usuari_id": null,
-    "id": 18
-  },
-  {
-    "remitent": "Test",
-    "destinatari": "Test",
-    "contingut": "Test",
-    "usuari_id": null,
-    "id": 19
-  },
-  {
-    "remitent": "Pau",
-    "destinatari": "Anna",
-    "contingut": "Hola",
-    "usuari_id": null,
-    "id": 20
-  },
-  {
-    "remitent": "Test",
-    "destinatari": "Test",
-    "contingut": "Test",
-    "usuari_id": null,
-    "id": 21
-  },
-  {
-    "remitent": "Pau",
-    "destinatari": "Anna",
-    "contingut": "Hola Anna!",
-    "usuari_id": null,
-    "id": 22
-  },
-  {
-    "remitent": "Test",
-    "destinatari": "Test",
-    "contingut": "Test",
-    "usuari_id": null,
-    "id": 23
-  },
-  {
-    "remitent": "Pau",
-    "destinatari": "Anna",
-    "contingut": "Hola",
-    "usuari_id": null,
-    "id": 24
-  },
-  {
-    "remitent": "Test",
-    "destinatari": "Test",
-    "contingut": "Test",
-    "usuari_id": null,
-    "id": 25
-  },
-  {
-    "remitent": "Pau",
-    "destinatari": "Anna",
-    "contingut": "Hola Anna!",
-    "usuari_id": null,
-    "id": 26
-  },
-  {
-    "remitent": "Test",
-    "destinatari": "Test",
-    "contingut": "Test",
-    "usuari_id": null,
-    "id": 27
-  },
-  {
-    "remitent": "Pau",
-    "destinatari": "Anna",
-    "contingut": "Hola",
-    "usuari_id": "user_test",
-    "id": 28
   }
 ]

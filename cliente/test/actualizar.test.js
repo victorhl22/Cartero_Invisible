@@ -1,5 +1,5 @@
 import { jest } from '@jest/globals';
-import { actualitzarCarta, eliminarCarta } from '../script.js'; // Ajusta la ruta
+import { actualitzarCarta, eliminarCarta } from '../js/api.js'; // Ajusta la ruta
 
 
 // Mockeamos fetch globalmente para estos tests

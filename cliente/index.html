@@ -8,9 +8,8 @@
   <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/png" href="favicon.png">
 
-  <script type="module" src="script.js"></script>
+  <script type="module" src="./js/app.js"></script>
 
-  
 </head>
 
 <body>
@@ -26,15 +25,16 @@
   </header>
 
   <main>
+    <div id="missatgeError" aria-live="polite"></div>
     <button id="btnSaluda">Saluda'm!</button>
 
     <div style="max-width: 800px; margin: 0 auto;">
 
       <div id="buzon">📮</div>
-
+        
           <button id="btnTema">Canviar fons!</button>
         </div>
-    <form id="formCarta">
+    <form id="formCarta" novalidate>
 
           <input type="text" id="remitent" placeholder="El teu nom" required>
           
@@ -85,6 +85,7 @@
   <tbody id="cosTaula">
     <!-- Las filas se renderizan dinámicamente aquí -->
   </tbody>
+</table>
 
   
   <div id="modalEditar" style="display: none;">
@@ -115,10 +116,8 @@
         <button type="button" id="btnCancelarModal">Cancelar</button>
     </div>
 </form>
-    </form>
   </div>
 </div>
-</table>
       </section>
       
     </div>

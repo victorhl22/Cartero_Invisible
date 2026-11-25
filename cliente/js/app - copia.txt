@@ -1,0 +1,225 @@
+import { carregarCartes, enviarCarta, eliminarCarta } from './api.js';
+import { renderitzarCartes, mostrarBenvinguda, gestionarError, aplicarTemaGuardat } from './dom.js';
+import { getCookie, setCookie, generarIdUsuari } from './utils.js';
+
+export async function refrescarLlista() {
+    try {
+        renderitzarCartes(await carregarCartes());
+    } catch (error) {
+        gestionarError(error, 'Error carregant cartes:');
+    }
+}
+
+export async function gestionarClicsCartes(event) {
+    const boto = event.target.closest('.btn-eliminar');
+    if (!boto) return;
+    try {
+        await eliminarCarta(Number(boto.dataset.id));
+        await refrescarLlista();
+    } catch (error) {
+        gestionarError(error, 'Error eliminant la carta:');
+    }
+}
+
+export function inicialitzarUsuari() { 
+    const existent = getCookie("usuari_id"); 
+    if (existent) { 
+        mostrarBenvinguda(existent); 
+        return existent; 
+    }
+    const nou = generarIdUsuari();
+    setCookie("usuari_id", nou, 30);
+    localStorage.setItem("usuariId", nou);
+    mostrarBenvinguda(nou);
+    return nou;
+}
+
+export function inicialitzar() {
+
+    inicialitzarUsuari();
+    const btnBorrarCarnet = document.querySelector("#btnBorrarCarnet");
+    if (btnBorrarCarnet) btnBorrarCarnet.addEventListener("click", esborrarCarnet);
+
+    const boto = document.getElementById("btnSaluda");
+    if (boto) boto.addEventListener("click", saluda);
+
+    const titol = document.querySelector("#titolPrincipal");
+    if (titol) {
+        titol.textContent = "📮 El Cartero Invisible";
+        titol.setAttribute("data-role", "banner");
+    }
+
+    const info = document.querySelector(".info");
+    if (info) info.style.color = "#2c3e50";
+
+
+    // Botón para añadir carta de prueba
+    const btnAfegir = document.querySelector("#btnAfegir");
+    if (btnAfegir) {
+        btnAfegir.addEventListener("click", async () => {
+            try {
+                await fetch('http://127.0.0.1:8000/cartas', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        remitent: "Carter Anònim",
+                        destinatari: "alguien posiblemente",
+                        contingut: "Aquesta carta s'acaba de crear dinàmicament!",
+                        personatge: "",
+                        usuari_id: getCookie("usuari_id")
+                    })
+                });
+                await carregarCartes();
+            } catch (error) {
+                console.error("Error al afegir carta de prova:", error);
+            }
+        });
+    }
+
+    // Formulario para crear carta
+    const form = document.querySelector("#formCarta");
+    if (form) {
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            crearCarta();
+        });
+    }
+
+    // Delegación de eventos para las tarjetas (#contenidorCartes)
+    const contenidor = document.querySelector("#contenidorCartes");
+    if (contenidor) {
+        contenidor.addEventListener("click", (event) => {
+            if (event.target.classList.contains("btnEliminar")) {
+                const id = event.target.dataset.id;
+                eliminarCarta(id);
+            }
+        });
+    }
+
+    // Control de visibilidad de la tabla
+    const btnMostrarTaula = document.querySelector("#btnMostrarTaula");
+    const taulaCartes = document.querySelector("#taulaCartes");
+
+    if (btnMostrarTaula && taulaCartes) {
+        btnMostrarTaula.addEventListener("click", () => {
+            const estaOculta = window.getComputedStyle(taulaCartes).display === "none";
+            if (estaOculta) {
+                taulaCartes.style.display = "table";
+                btnMostrarTaula.textContent = "Ocultar taula";
+            } else {
+                taulaCartes.style.display = "none";
+                btnMostrarTaula.textContent = "Mostrar taula";
+            }
+        });
+    }
+
+    // Delegación de eventos para la tabla (#cosTaula)
+    const cosTaula = document.querySelector("#cosTaula");
+    if (cosTaula) {
+        cosTaula.addEventListener("click", (event) => {
+            if (event.target.classList.contains("btnEliminar")) {
+                const id = event.target.dataset.id;
+                eliminarCarta(id);
+            }
+        });
+    }
+
+    // Tema y memoria del navegador
+    aplicarTemaGuardat();
+    preomplirUltimDestinatari();
+    recuperarCartaEnProces();
+
+    const btnTema = document.querySelector("#btnTema");
+    if (btnTema) btnTema.addEventListener("click", canviarTema);
+
+    const campContingut = document.querySelector("#contingut");
+    if (campContingut) {
+        campContingut.addEventListener("input", (e) => guardarCartaEnProces(e.target.value));
+    }
+}
+
+// Escuchador global para abrir el modal al pulsar "Editar"
+document.addEventListener("click", async (event) => {
+    if (event.target.classList.contains("btnEditar")) {
+        const id = event.target.dataset.id;
+        const modalEditar = document.querySelector("#modalEditar");
+
+        if (!modalEditar) {
+                 console.error("No se encontró el elemento #modalEditar en el HTML");
+
+            mostrarError("No s'ha pogut obrir l'editor: falta el modal a la pàgina.");
+
+            return;
+        }
+
+        try {
+            const response = await fetch(`http://127.0.0.1:8000/cartas/${id}`);
+            if (!response.ok) throw new Error(`Error HTTP: ${response.status}`);
+
+            const cartaAEditar = await response.json();
+
+            if (document.querySelector("#editId")) document.querySelector("#editId").value = cartaAEditar.id;
+            if (document.querySelector("#editRemitent")) document.querySelector("#editRemitent").value = cartaAEditar.remitent;
+            if (document.querySelector("#editDestinatari")) document.querySelector("#editDestinatari").value = cartaAEditar.destinatari;
+            if (document.querySelector("#editContingut")) document.querySelector("#editContingut").value = cartaAEditar.contingut;
+
+            modalEditar.style.display = "flex";
+        } catch (error) {
+
+            gestionarError(error, "Error al obtener la carta para editar:");
+        }
+    }
+});
+
+// Envío de cambios desde el modal
+const formEditarCarta = document.querySelector("#formEditarCarta");
+if (formEditarCarta) {
+    formEditarCarta.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const id = document.querySelector("#editId").value;
+        const dades = {
+            remitent: document.querySelector("#editRemitent").value.trim(),
+            destinatari: document.querySelector("#editDestinatari").value.trim(),
+            contingut: document.querySelector("#editContingut").value.trim()
+        };
+
+        try {
+            await actualitzarCarta(id, dades);
+
+            if (typeof guardarUltimDestinatari === "function") {
+                guardarUltimDestinatari(dades.destinatari);
+            }
+
+            const modalEditar = document.querySelector("#modalEditar");
+            if (modalEditar) modalEditar.style.display = "none";
+
+            await carregarCartes();
+        } catch (error) {
+
+            gestionarError(error, "Error actualitzant la carta:");
+        }
+    });
+}
+
+// Botones de cierre y cancelación del modal
+const tancarModal = () => {
+    const modalEditar = document.querySelector("#modalEditar");
+    if (modalEditar) modalEditar.style.display = "none";
+};
+
+const btnCerrarModal = document.querySelector("#btnCerrarModal");
+const btnCancelarModal = document.querySelector("#btnCancelarModal");
+
+if (btnCerrarModal) btnCerrarModal.addEventListener("click", tancarModal);
+if (btnCancelarModal) btnCancelarModal.addEventListener("click", tancarModal);
+
+let temporitzadorError = null;
+
+refrescarLlista(); // Carrega inicial de cartes
+
+// Evento de inicialización al cargar el DOM
+if (typeof document !== 'undefined') { 
+    document.addEventListener("DOMContentLoaded", () => { 
+        inicialitzar(); 
+    }); 
+}

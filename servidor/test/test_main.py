@@ -3,6 +3,8 @@ from httpx import ASGITransport, AsyncClient
 from main import app
 import json
 import main
+import db
+
 
 
 @pytest.mark.asyncio
@@ -41,6 +43,19 @@ async def test_create_carta():
         assert response.json()["remitent"] == "Pau"
 
 @pytest.mark.asyncio
+async def test_create_carta_persisteix_sense_tocar_dades_existents(tmp_path, monkeypatch):
+    monkeypatch.setattr(db, "DATA_FILE", str(tmp_path / "cartas.json"))
+    monkeypatch.setattr(db, "cartes", [])
+
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as ac:
+        payload = {"remitent": "Pau", "destinatari": "Anna", "contingut": "Hola Anna!"}
+        response = await ac.post("/cartas", json=payload)
+
+    assert response.status_code == 201
+    assert response.json()["id"] == 1
+    assert json.loads((tmp_path / "cartas.json").read_text(encoding="utf-8")) == [response.json()]
+
+@pytest.mark.asyncio
 async def test_create_carta_invalid():
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as ac:
         payload = {"remitent": "Pau"}   # falten camps obligatoris
@@ -49,14 +64,14 @@ async def test_create_carta_invalid():
 
 @pytest.mark.asyncio
 async def test_persistencia_post():
-    with open("cartas.json", "r") as f:
+    with open(db.DATA_FILE, "r", encoding="utf-8") as f:
         dades_abans = json.load(f)
 
     async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as ac:
         payload = {"remitent": "Test", "destinatari": "Test", "contingut": "Test", "personatge": "Test"}
         await ac.post("/cartas", json=payload)
 
-    with open("cartas.json", "r") as f:
+    with open(db.DATA_FILE, "r", encoding="utf-8") as f:
         dades_despres = json.load(f)
 
     assert len(dades_despres) == len(dades_abans) + 1
