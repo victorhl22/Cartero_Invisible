@@ -30,16 +30,16 @@ export function missatgePerCodi(status, detail) {
 }
 
 export async function comprovarResposta(response) {
-    if (response.ok) return response;
-    let detail = null;
-    try {
-        detail = (await response.json()).detail;
-    } catch {
-        // Sense cos JSON
-    }
-    const error = new Error(missatgePerCodi(response.status, detail));
-    error.status = response.status;
-    throw error;
+  if (response.ok) return response;
+  let detail = null;
+  try {
+    detail = (await response.json()).detail;   // el servidor envia {"detail": "..."}
+  } catch {
+    // la resposta no tenia cos JSON: no passa res
+  }
+  const error = new Error(missatgePerCodi(response.status, detail));
+  error.status = response.status;                // els errors HTTP porten el seu codi
+  throw error;
 }
 
 export function esborrarCarnet() {

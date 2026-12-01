@@ -3,6 +3,8 @@ import { missatgePerCodi } from './utils.js';
 let temporitzadorError = null;
 
 export function renderitzarCartes(cartes) {
+    if (!Array.isArray(cartes)) return;
+
     const contenidor = document.querySelector("#contenidorCartes");
     if (contenidor) {
         contenidor.innerHTML = "";
@@ -48,18 +50,36 @@ export function renderitzarCartes(cartes) {
         cosTaula.innerHTML = "";
         cartes.forEach(carta => {
             const tr = document.createElement("tr");
-            tr.innerHTML = `
-                <td>#${carta.id}</td>
-                <td>${carta.remitent}</td>
-                <td>${carta.destinatari}</td>
-                <td class="contingut-cell" title="${carta.contingut}">${carta.contingut}</td>
-                <td>
-                    <button class="btnEliminar" data-id="${carta.id}">Eliminar</button>
-                </td>
-                <td>
-                    <button class="btnEditar" data-id="${carta.id}">Editar</button>
-                </td>
-            `;
+
+            const idTd = document.createElement("td");
+            idTd.textContent = `#${carta.id}`;
+
+            const remitentTd = document.createElement("td");
+            remitentTd.textContent = carta.remitent;
+
+            const destinatariTd = document.createElement("td");
+            destinatariTd.textContent = carta.destinatari;
+
+            const contingutTd = document.createElement("td");
+            contingutTd.className = "contingut-cell";
+            contingutTd.title = carta.contingut;
+            contingutTd.textContent = carta.contingut;
+
+            const eliminarTd = document.createElement("td");
+            const btnEliminar = document.createElement("button");
+            btnEliminar.textContent = "Eliminar";
+            btnEliminar.className = "btnEliminar";
+            btnEliminar.dataset.id = carta.id;
+            eliminarTd.appendChild(btnEliminar);
+
+            const editarTd = document.createElement("td");
+            const btnEditar = document.createElement("button");
+            btnEditar.textContent = "Editar";
+            btnEditar.className = "btnEditar";
+            btnEditar.dataset.id = carta.id;
+            editarTd.appendChild(btnEditar);
+
+            tr.append(idTd, remitentTd, destinatariTd, contingutTd, eliminarTd, editarTd);
             cosTaula.appendChild(tr);
         });
     }
@@ -90,7 +110,7 @@ export function gestionarError(error, contexte) {
     console.error(contexte, error);
 
     if (error.status) {
-        mostrarError(error.message);
+        mostrarError(error.message || missatgePerCodi(error.status));
         return;
     }
 
@@ -143,4 +163,16 @@ export function recuperarCartaEnProces() {
 
 export function guardarCartaEnProces(text) {
     sessionStorage.setItem("cartaEnProces", text);
+}
+
+export function mostrarRespostaIA(destinatari, text) {
+    const contenidor = document.querySelector("#respostaIA");
+    if (!contenidor) return;
+
+    contenidor.replaceChildren();
+    const titol = document.createElement("h3");
+    titol.textContent = `${destinatari} et respon:`;
+    const paragraf = document.createElement("p");
+    paragraf.textContent = text;
+    contenidor.append(titol, paragraf);
 }

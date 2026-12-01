@@ -40,20 +40,12 @@
     "id": 5
   },
   {
-    "remitent": "Carter Anònim",
-    "destinatari": "alguien posiblemente",
-    "contingut": "Aquesta carta s'acaba de crear dinàmicament!",
+    "id": 9,
+    "remitent": "adios",
+    "destinatari": "adios",
+    "contingut": "adios",
     "personatge": "",
-    "usuari_id": "user_q8db9i1f",
-    "id": 8
-  },
-  {
-    "remitent": "Carter Anònim",
-    "destinatari": "alguien posiblemente",
-    "contingut": "Aquesta carta s'acaba de crear dinàmicament!",
-    "personatge": "",
-    "usuari_id": "user_qfaqpjr1",
-    "id": 9
+    "usuari_id": "user_qfaqpjr1"
   },
   {
     "remitent": "Carter Anònim",
@@ -70,5 +62,117 @@
     "personatge": "",
     "usuari_id": "user_02h5t4yu",
     "id": 11
+  },
+  {
+    "remitent": "Carter Anònim",
+    "destinatari": "alguien posiblemente",
+    "contingut": "Aquesta carta s'acaba de crear dinàmicament!",
+    "personatge": "",
+    "usuari_id": "user_g7etmn6g",
+    "id": 12
+  },
+  {
+    "id": 14,
+    "remitent": "jorge",
+    "destinatari": "prueba",
+    "contingut": "Aquesta carta s'acaba de crear dinàmicament!",
+    "personatge": "",
+    "usuari_id": "user_g7etmn6g"
+  },
+  {
+    "remitent": "Carter Anònim",
+    "destinatari": "alguien posiblemente",
+    "contingut": "Aquesta carta s'acaba de crear dinàmicament!",
+    "personatge": "",
+    "usuari_id": "user_rlgblcqw",
+    "id": 15
+  },
+  {
+    "remitent": "Carter Anònim",
+    "destinatari": "alguien posiblemente",
+    "contingut": "Aquesta carta s'acaba de crear dinàmicament!",
+    "personatge": "",
+    "usuari_id": "user_rlgblcqw",
+    "id": 16
+  },
+  {
+    "remitent": "Carter Anònim",
+    "destinatari": "alguien posiblemente",
+    "contingut": "Aquesta carta s'acaba de crear dinàmicament!",
+    "personatge": "",
+    "usuari_id": "user_rlgblcqw",
+    "id": 17
+  },
+  {
+    "remitent": "miguel",
+    "destinatari": "prueba",
+    "contingut": "porque te volviste obscuro?",
+    "personatge": "Anakin Skywalker",
+    "usuari_id": "user_rlgblcqw",
+    "id": 18
+  },
+  {
+    "remitent": "Victor",
+    "destinatari": "conversacion 1",
+    "contingut": "porque te lesionabas cada 3 dias ?",
+    "personatge": "Osumane Dembele",
+    "usuari_id": "user_rlgblcqw",
+    "id": 19
+  },
+  {
+    "remitent": "victorious",
+    "destinatari": "arda güler",
+    "contingut": "porque te canviaron y perdisteis de 4?",
+    "personatge": "",
+    "usuari_id": "user_rlgblcqw",
+    "id": 20
+  },
+  {
+    "remitent": "iker",
+    "destinatari": "endrick",
+    "contingut": "porque te echan al inter de tu ano?",
+    "personatge": "",
+    "usuari_id": "user_rlgblcqw",
+    "id": 21
+  },
+  {
+    "remitent": "jorge cremades",
+    "destinatari": "santiago Abdulchascal",
+    "contingut": "Porque quieres sacar a los morenitos bro¿",
+    "personatge": "",
+    "usuari_id": "user_rlgblcqw",
+    "id": 22
+  },
+  {
+    "remitent": "ndaiomaiod",
+    "destinatari": "dad",
+    "contingut": "akdjoide",
+    "personatge": "",
+    "usuari_id": "user_rlgblcqw",
+    "id": 23
+  },
+  {
+    "remitent": "enzo",
+    "destinatari": "m. rajoy",
+    "contingut": "follascabras?",
+    "personatge": "",
+    "usuari_id": "user_i5x9jybz",
+    "id": 24
+  },
+  {
+    "remitent": "mikaela",
+    "destinatari": "enzo",
+    "contingut": "porque eres tan gitano enzo?",
+    "personatge": "",
+    "usuari_id": "user_3kfvhm8g",
+    "id": 25
+  },
+  {
+    "remitent": "victor",
+    "destinatari": "briel",
+    "contingut": "briel compañero, porque ya me escribes y me dices cositas?",
+    "personatge": "",
+    "usuari_id": "user_3kfvhm8g",
+    "id": 26
   }
 ]

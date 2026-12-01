@@ -1,8 +1,8 @@
-import { API_URL, carregarCartes, crearCarta, eliminarCarta, actualitzarCarta } from './api.js';
+import { API_URL, carregarCartes, crearCarta, eliminarCarta, actualitzarCarta, demanarRespostaIA } from './api.js';
 import {
     renderitzarCartes, mostrarBenvinguda, gestionarError,
     aplicarTemaGuardat, canviarTema, preomplirUltimDestinatari,
-    recuperarCartaEnProces, guardarCartaEnProces, guardarUltimDestinatari, mostrarError
+    recuperarCartaEnProces, guardarCartaEnProces, guardarUltimDestinatari, mostrarError, mostrarRespostaIA
 } from './dom.js';
 import { comprovarResposta, getCookie, setCookie, generarIdUsuari, esborrarCarnet } from './utils.js';
 
@@ -73,18 +73,38 @@ export function inicialitzar() {
     const info = document.querySelector(".info");
     if (info) info.style.color = "#2c3e50";
 
-    // Formulari per crear carta
-    const form = document.querySelector("#formCarta");
-    if (form) {
-        form.addEventListener("submit", async (event) => {
-            event.preventDefault();
-            try {
-                await crearCarta();
-                await refrescarLlista();
-            } catch (e) {
-                // Gestionat a crearCarta
-            }
-        });
+   const form = document.querySelector("#formCarta");
+  if (form) {
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      
+      // Capturamos el contingut ANTES de que crearCarta() haga el reset() del formulario
+      const destinatari = document.querySelector("#destinatari").value.trim();
+      const contingut = document.querySelector("#contingut").value.trim(); 
+      
+      try {
+        await crearCarta(); // Esto envía la carta y limpia el formulario
+        guardarUltimDestinatari(destinatari);
+        sessionStorage.removeItem("cartaEnProces");
+        await refrescarLlista();
+
+        //BLOQUE DE INTEGRACIÓN CON LA IA (M07)
+        if (destinatari && destinatari.trim() !== '') {
+          try {
+            mostrarRespostaIA(destinatari, 'El destinatario está escribiendo...');
+            const respostaIA = await demanarRespostaIA(destinatari, contingut);
+            mostrarRespostaIA(destinatari, respostaIA);
+          } catch (errorIA) {
+            mostrarRespostaIA(destinatari, 'Ahora mismo no puede responder.');
+            gestionarError(errorIA, 'Error pidiendo la respuesta de la IA:');
+          }
+        }
+
+      } catch (error) {
+        gestionarError(error, 'Error creant carta:');
+      }
+    });
+
     }
 
     // Delegació d'esdeveniments (#contenidorCartes)

@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>El Cartero Invisible</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="./css/style.css">
   <link rel="icon" type="image/png" href="favicon.png">
 
   <script type="module" src="./js/app.js"></script>
@@ -21,10 +21,12 @@
    <p id="benvinguda"></p>
    <button id="btnBorrarCarnet" type="button">Borrar Carnet</button>
   
+   <a href="./portada.html" class="btn-portada"> DASHBOARD </a>
 
   </header>
 
   <main>
+    <section id="respostaIA" aria-live="polite"></section>
     <div id="missatgeError" aria-live="polite"></div>
     <button id="btnSaluda">Saluda'm!</button>
 
@@ -41,8 +43,6 @@
           <input type="text" id="destinatari" placeholder="A qui va dirigida?" required>
           
           <textarea id="contingut" placeholder="Escriu la teva carta..." required></textarea>
-          
-          <input type="text" id="personatge" placeholder="A quin personatge escrius? (ex: Einstein)">
         
           <button type="submit">Enviar carta</button>
 

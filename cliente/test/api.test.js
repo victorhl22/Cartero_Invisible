@@ -1,5 +1,5 @@
 import { jest } from '@jest/globals';
-import { carregarCartes, crearCarta, eliminarCarta } from '../js/api.js';
+import { carregarCartes, crearCarta, demanarRespostaIA, eliminarCarta } from '../js/api.js';
 
 beforeEach(() => {
     global.fetch = jest.fn();
@@ -51,6 +51,26 @@ test('crearCarta envia les dades, neteja el formulari i guarda el destinatari', 
     expect(document.querySelector('#contingut').value).toBe('');
     expect(localStorage.getItem('ultimDestinatari')).toBe('Joan');
     expect(sessionStorage.getItem('cartaEnProces')).toBeNull();
+});
+
+test('demanarRespostaIA envia la petició a la ruta IA i retorna la resposta', async () => {
+    global.fetch.mockResolvedValue({
+        ok: true,
+        json: async () => ({ resposta: 'Benvolgut amic, gràcies per la carta.' })
+    });
+
+    await expect(demanarRespostaIA('Joan', 'Hola!')).resolves.toBe(
+        'Benvolgut amic, gràcies per la carta.'
+    );
+    expect(global.fetch).toHaveBeenCalledWith(
+        'http://127.0.0.1:8000/ia/resposta',
+        expect.objectContaining({
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ destinatari: 'Joan', carta: 'Hola!' })
+        })
+    );
 });
 
 test('eliminarCarta llança un error descriptiu quan la carta no existeix', async () => {

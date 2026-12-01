@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 load_dotenv()
 
-from routers import cartes, usuaris
+from routers import cartes, usuaris, ia, estadistiques
 
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 DEBUG = os.getenv("DEBUG", "False").lower() == "true"
@@ -25,13 +25,12 @@ app.add_middleware(
 
 app.include_router(cartes.router)     # ⭐ obre la finestreta de cartes
 app.include_router(usuaris.router)  
+app.include_router(ia.router)             # NOU
+app.include_router(estadistiques.router)  # NOU
 
-@app.get("/config",  status_code=status.HTTP_200_OK)
+@app.get("/config")
 def config():
-    return {
-        "debug": DEBUG,
-        "ia_configurada": GEMINI_API_KEY is not None and GEMINI_API_KEY != ""
-    }
+    return {"debug": DEBUG, "ia_configurada": bool(GEMINI_API_KEY)}
 
 
 

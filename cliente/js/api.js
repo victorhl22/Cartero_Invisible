@@ -1,10 +1,21 @@
 import { comprovarResposta, missatgePerCodi, getCookie } from './utils.js';
 import { gestionarError, guardarUltimDestinatari } from './dom.js';
 
-export const API_URL = "http://127.0.0.1:8000/cartas";
+// ✅ Base del servidor
+export const API_BASE_URL = "http://127.0.0.1:8000";
+
+// ✅ Ruta específica para cartas (con prefijo /cartas)
+export const API_URL = `${API_BASE_URL}/cartas`;
 
 export async function carregarCartes() {
     const response = await fetch(API_URL, { credentials: 'include' });
+    await comprovarResposta(response);
+    return await response.json();
+}
+
+export async function carregarEstadistiques() {
+    // ✅ Las estadísticas están dentro del router /cartas
+    const response = await fetch(`${API_URL}/estadistiques`);
     await comprovarResposta(response);
     return await response.json();
 }
@@ -31,8 +42,8 @@ export async function crearCarta() {
                 remitent,
                 destinatari,
                 contingut,
-                personatge: document.querySelector("#personatge")?.value.trim() || "",
                 usuari_id: getCookie("usuari_id")
+                // ✅ Eliminado el campo "personatge" que ya no existe
             })
         });
 
@@ -85,4 +96,16 @@ export async function actualitzarCarta(id, dades) {
         throw new Error(missatge === prefix ? prefix : `${prefix}. ${missatge}`);
     }
     return await response.json();
+}
+
+export async function demanarRespostaIA(destinatari, carta) {
+    // ✅ La IA está fuera del router /cartas, usa API_BASE_URL
+    const response = await fetch(`${API_BASE_URL}/ia/resposta`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ destinatari, carta })
+    });
+    await comprovarResposta(response);
+    return (await response.json()).resposta;
 }

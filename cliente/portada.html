@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📮 L'Oficina del Carter Invisible</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="dashboard-header">
+        <div>
+            <h1>📮 La Cartellera de l'Oficina</h1>
+            <p class="subtitle">El pols en temps real del servei de missatgeria temporal</p>
+        </div>
+        <nav class="header-actions">
+            <a href="index.html" class="btn btn-primary">✏️ Tornar a l'Escriptori</a>
+            <button id="btnTema" class="btn btn-secondary" title="Canviar tema">🌓</button>
+        </nav>
+    </header>
+
+    <main class="dashboard-container">
+        
+        <!-- ========================================== -->
+        <!-- CARTA DE BENVINGUDA (Nou)                  -->
+        <!-- ========================================== -->
+        <section class="carta-benvinguda">
+            <div class="segell">📮</div>
+            <h2>Hola, viatger del temps.</h2>
+            <p>
+                Has arribat a l'Oficina del Carter Invisible. Aquí no només escrivim cartes, 
+                sinó que <strong>connectem ànimes a través de la història</strong>. 
+                Cada paraula que escrius travessa els segles per arribar a qui més ho necessita.
+            </p>
+            <p>
+                A continuació, et mostro l'activitat de la nostra oficina. 
+                Descobreix quantes cartes han viatjat, a qui hem escrit i com de bé 
+                funciona el nostre motor d'intel·ligència artificial.
+            </p>
+            <p class="signatura">— El Carter Invisible</p>
+        </section>
+
+        <!-- Missatge d'estat de càrrega (el JS el buidarà si tot va bé) -->
+        <div id="estatCartellera" class="alert alert-loading">
+            El carter està ordenant les estadístiques...
+        </div>
+
+        <!-- ========================================== -->
+        <!-- ESTADÍSTIQUES (Dashboard)                  -->
+        <!-- ========================================== -->
+        <section class="stats-grid">
+            <article class="stat-card">
+                <span class="stat-icon">✉️</span>
+                <h3>Cartes Totals</h3>
+                <p class="stat-value" id="totalCartes">-</p>
+            </article>
+            
+            <article class="stat-card">
+                <span class="stat-icon">🎯</span>
+                <h3>Destinataris Únics</h3>
+                <p class="stat-value" id="totalDestinataris">-</p>
+            </article>
+            
+            <article class="stat-card">
+                <span class="stat-icon">👥</span>
+                <h3>Socis Actius</h3>
+                <p class="stat-value" id="totalSocis">-</p>
+            </article>
+            
+            <article class="stat-card">
+                <span class="stat-icon">📝</span>
+                <h3>Mitjana de Paraules</h3>
+                <p class="stat-value" id="paraulesMitjanes">-</p>
+            </article>
+        </section>
+
+        <!-- Dues columnes per a IA i Ranking -->
+        <div class="dashboard-split">
+            
+            <!-- Estat de la IA -->
+            <section class="info-card">
+                <h2>🤖 El Motor de la IA</h2>
+                <div class="ia-status">
+                    <p>Connexió amb Gemini:</p>
+                    <span id="estatIA" class="insignia">Comprovant...</span>
+                </div>
+                <p class="info-text">
+                    Aquest motor és el que permet que els destinataris et responguin. 
+                    Si apareix "sense clau", revisa la variable <code>GEMINI_API_KEY</code>.
+                </p>
+            </section>
+
+            <!-- Ranking de Destinataris -->
+            <section class="info-card ranking-card">
+                <h2>🏆 Els Més Buscats</h2>
+                <p class="info-text" style="margin-bottom: 1rem;">Els destinataris que han rebut més cartes avui:</p>
+                <ul id="rankingDestinataris" class="ranking-list">
+                    <!-- El JS (pintarRanking) omplirà això dinàmicament -->
+                </ul>
+            </section>
+        </div>
+    </main>
+
+    <!-- El teu script existent (NO CAL CANVIAR-LO) -->
+    <script type="module" src="js/portada.js"></script>
+</body>
+</html>

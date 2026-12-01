@@ -1,0 +1,602 @@
+/* =========================================
+   1. VARIABLES Y TEMAS (Unificado)
+   ========================================= */
+:root {
+  --bg: #f4f1ea;
+  --text: #0f010d;
+  --card-bg: #ffffff;
+  --primary: #d80d9b;
+  --primary-hover: #b00a7e;
+  --accent: #cd06f1;
+  --border: #e0e0e0;
+  --error-bg: #fdecea;
+  --error-text: #b71c1c;
+  /* Dashboard */
+  --success-bg: #dcfce7; --success-text: #166534;
+  --bar-bg: #e2e8f0; --bar-fill: #d80d9b;
+}
+
+body.tema-fosc {
+  --bg: #121212;
+  --text: #e0e0e0;
+  --card-bg: #1e1e1e;
+  --primary: #43a047; /* Verde en modo oscuro como tenías */
+  --primary-hover: #2e7d32;
+  --accent: #81c784;
+  --border: #333333;
+  --error-bg: #3a1c1c; --error-text: #fca5a5;
+  /* Dashboard oscuro */
+  --success-bg: #163320; --success-text: #81c784;
+  --bar-bg: #334155; --bar-fill: #81c784;
+}
+
+/* =========================================
+   2. BASE Y RESET
+   ========================================= */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  margin: 0;
+  line-height: 1.5;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+h1, h2, h3 { color: var(--text); }
+h1:hover { color: #ef1717; }
+
+/* =========================================
+   3. COMPONENTES REUTILIZABLES
+   ========================================= */
+/* Botones base */
+.btn-base {
+  padding: 12px 20px;
+  color: #ffffff;
+  background-color: var(--primary);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.1s;
+}
+.btn-base:hover { background-color: var(--primary-hover); transform: translateY(-1px); }
+.btn-base:active { transform: translateY(0); }
+
+/* Agrupación de tus botones específicos */
+#btnMostrarTaula, #btnSaluda, #btnAfegir, #btnBorrarCarnet, #btnGuardarModal, #btnCancelarModal {
+  composes: btn-base; /* Nota: si tu entorno no soporta composes, usa las propiedades de arriba */
+  padding: 12px 20px; color: #fff; background-color: var(--primary); border: none; border-radius: 8px; cursor: pointer; margin: 20px auto; display: block;
+}
+/* Excepción para borrar carnet (rojo) */
+#btnBorrarCarnet { background-color: #f40404; }
+#btnBorrarCarnet:hover { background-color: #d00303; }
+
+/* Botones de acción en tabla/cartas */
+.btnEliminar { padding: 8px 12px; color: #fff; background-color: #e20a0a; border: none; border-radius: 6px; cursor: pointer; }
+.btnEliminar:hover { background-color: #ff0000; }
+.btnEditar { padding: 8px 12px; color: #fff; background-color: #0ae247; border: none; border-radius: 6px; cursor: pointer; margin-right: 10px; }
+.btnEditar:hover { background-color: #08b338; }
+
+/* =========================================
+   4. LAYOUT Y SECCIONES
+   ========================================= */
+#titolPrincipal {
+  display: flex; justify-content: center; align-items: center;
+  padding: 30px; margin: 0 auto; background-color: #eab6ea;
+}
+.info { font-size: 2.5rem; color: #555; text-align: center; }
+body.tema-fosc .info { color: #bbb !important; }
+
+section { margin: 20px auto; padding: 16px; max-width: 1200px; }
+section:first-child { border-left: 4px solid #17e69a; }
+
+/* =========================================
+   5. FORMULARIOS
+   ========================================= */
+#formCarta, #formEditarCarta {
+  background-color: var(--card-bg);
+  max-width: 600px; margin: 20px auto; padding: 24px;
+  border-radius: 12px; border: 1px solid var(--border);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  display: flex; flex-direction: column; gap: 16px;
+}
+
+#formCarta input[type="text"], #formCarta textarea,
+#formEditarCarta input[type="text"], #formEditarCarta textarea {
+  width: 100%; padding: 12px 16px; font-family: inherit; font-size: 1rem;
+  color: var(--text); background-color: var(--bg);
+  border: 1.5px solid var(--border); border-radius: 8px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+#formCarta textarea { min-height: 120px; resize: vertical; }
+
+#formCarta input:focus, #formCarta textarea:focus,
+#formEditarCarta input:focus, #formEditarCarta textarea:focus {
+  outline: none; border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(216, 13, 155, 0.15);
+}
+
+#formCarta button[type="submit"] {
+  padding: 14px; font-size: 1.05rem; color: #fff;
+  background-color: var(--primary); border: none; border-radius: 8px;
+  cursor: pointer; transition: background 0.2s;
+}
+#formCarta button[type="submit"]:hover { background-color: var(--primary-hover); }
+
+/* =========================================
+   6. TABLAS Y CARTAS
+   ========================================= */
+#contenidorCartes {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; padding: 1rem 0;
+}
+.carta {
+  display: flex; flex-direction: column; justify-content: space-between;
+  border: 1px solid var(--border); padding: 1rem; border-radius: 8px;
+  background-color: #eab6ea; box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+body.tema-fosc .carta { background-color: #2a2a2a; }
+.carta::before { content: "✉️"; font-size: 2rem; display: block; text-align: center; margin-bottom: 8px; }
+
+#taulaCartes { width: 100%; border-collapse: collapse; margin-top: 15px; background-color: var(--card-bg); }
+#taulaCartes th, #taulaCartes td { border: 1px solid var(--border); padding: 10px 14px; text-align: left; }
+#taulaCartes th { background-color: var(--accent); color: #ffffff; font-weight: 600; }
+#taulaCartes tbody tr:nth-child(even) { background-color: rgba(0,0,0,0.02); }
+.contingut-cell { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 200px; }
+
+/* =========================================
+   PORTADA - CARTA DE BENVINGUDA
+   ========================================= */
+.carta-benvinguda {
+  background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+  border: 3px solid #d80d9b;
+  border-left: 8px solid #cd06f1;
+  border-radius: 16px;
+  padding: 2.5rem;
+  margin: 2rem auto;
+  max-width: 900px;
+  box-shadow: 0 8px 24px rgba(216, 13, 155, 0.15);
+  position: relative;
+}
+
+.carta-benvinguda .segell {
+  position: absolute;
+  top: -25px;
+  right: 40px;
+  font-size: 4rem;
+  background: #f4f1ea;
+  padding: 5px 15px;
+  border-radius: 50%;
+  transform: rotate(20deg);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.carta-benvinguda h2 {
+  margin-top: 0;
+  font-size: 2rem;
+  color: #d80d9b;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.carta-benvinguda p {
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: #2c3e50;
+  margin-bottom: 1.2rem;
+  text-align: justify;
+}
+
+.carta-benvinguda .signatura {
+  margin-top: 2rem;
+  font-style: italic;
+  font-weight: 700;
+  text-align: right;
+  color: #cd06f1;
+  font-size: 1.1rem;
+}
+
+/* =========================================
+   PORTADA - HEADER
+   ========================================= */
+.dashboard-header {
+  background: linear-gradient(135deg, #eab6ea 0%, #f16ed7 100%);
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 4px solid #d80d9b;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.dashboard-header h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  color: #d80d9b;
+  text-shadow: 2px 2px 4px rgba(255,255,255,0.5);
+}
+
+.subtitle {
+  margin: 0.5rem 0 0;
+  color: #2c3e50;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.header-actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* =========================================
+   PORTADA - BOTONES
+   ========================================= */
+.btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-block;
+}
+
+.btn-portada {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: transparent; /* Fondo transparente */
+  color: #d80d9b; /* Texto del color del borde */
+  border: 2px solid #d80d9b; /* Borde visible */
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.btn-portada:hover {
+  background-color: #d80d9b; /* Al pasar el ratón, se rellena */
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(216, 13, 155, 0.3);
+}
+
+.btn-primary {
+  background: #d80d9b;
+  color: white;
+  box-shadow: 0 4px 12px rgba(216, 13, 155, 0.3);
+}
+
+.btn-primary:hover {
+  background: #b00a7e;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(216, 13, 155, 0.4);
+}
+
+.btn-secondary {
+  background: #f0f404;
+  color: #0f010d;
+  box-shadow: 0 4px 12px rgba(240, 244, 4, 0.3);
+}
+
+.btn-secondary:hover {
+  background: #d4d803;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   PORTADA - ALERTA DE ESTADO
+   ========================================= */
+.alert {
+  padding: 1rem;
+  border-radius: 8px;
+  text-align: center;
+  margin: 1.5rem auto;
+  max-width: 900px;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.alert-loading {
+  background: #eab6ea;
+  color: #d80d9b;
+  border: 2px solid #d80d9b;
+}
+
+#estatCartellera:empty {
+  display: none !important;
+}
+
+.cartellera__estat--error {
+  background: #fdecea !important;
+  color: #b71c1c !important;
+  border: 2px solid #f5c6cb !important;
+}
+
+/* =========================================
+   PORTADA - ESTADÍSTICAS (GRID)
+   ========================================= */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem auto;
+  max-width: 900px;
+  padding: 0 1rem;
+}
+
+.stat-card {
+  background: white;
+  padding: 2rem 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  text-align: center;
+  border: 2px solid #eab6ea;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(216, 13, 155, 0.2);
+}
+
+.stat-icon {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 0.75rem;
+}
+
+.stat-card h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.stat-value {
+  margin: 0.75rem 0 0;
+  font-size: 3rem;
+  font-weight: 800;
+  color: #d80d9b;
+  line-height: 1;
+}
+
+/* =========================================
+   PORTADA - SECCIONES INFORMATIVAS
+   ========================================= */
+.dashboard-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin: 2rem auto;
+  max-width: 900px;
+  padding: 0 1rem;
+}
+
+@media (min-width: 768px) {
+  .dashboard-split {
+    grid-template-columns: 1fr 1.5fr;
+  }
+}
+
+.info-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  border: 2px solid #eab6ea;
+}
+
+.info-card h2 {
+  margin-top: 0;
+  font-size: 1.5rem;
+  color: #d80d9b;
+  border-bottom: 3px solid #eab6ea;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Insignia IA */
+.ia-status {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.ia-status p {
+  margin: 0;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.insignia {
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.insignia--ok {
+  background: #dcfce7;
+  color: #166534;
+  border: 2px solid #86efac;
+}
+
+.insignia--error {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 2px solid #fca5a5;
+}
+
+.info-text {
+  font-size: 1rem;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.info-text code {
+  background: #f1f5f9;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  color: #d80d9b;
+  font-weight: 600;
+}
+
+/* =========================================
+   PORTADA - RANKING
+   ========================================= */
+.ranking-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ranking__item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding: 0.75rem;
+  background: #f9f9f9;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+.ranking__item:hover {
+  background: #f0f0f0;
+}
+
+.ranking__nom {
+  width: 140px;
+  font-weight: 700;
+  color: #2c3e50;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 1.05rem;
+}
+
+.ranking__barra {
+  flex: 1;
+  height: 16px;
+  background: #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+
+.ranking__barra::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--pct);
+  background: linear-gradient(90deg, #d80d9b 0%, #cd06f1 100%);
+  border-radius: 8px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ranking__total {
+  width: 50px;
+  text-align: right;
+  font-weight: 800;
+  color: #d80d9b;
+  font-size: 1.2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ranking__buit {
+  text-align: center;
+  color: #64748b;
+  font-style: italic;
+  padding: 2rem 0;
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+/* =========================================
+   PORTADA - MODO OSCURO
+   ========================================= */
+body.tema-fosc {
+  background-color: #121212;
+  color: #e0e0e0;
+}
+
+body.tema-fosc .dashboard-header {
+  background: linear-gradient(135deg, #2a1a2e 0%, #3d1f42 100%);
+  border-bottom-color: #81c784;
+}
+
+body.tema-fosc .dashboard-header h1 {
+  color: #81c784;
+}
+
+/* =========================================
+   8. MODAL Y ELEMENTOS FLOTANTES
+   ========================================= */
+#modalEditar {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background-color: rgba(15, 1, 13, 0.6); display: none;
+  justify-content: center; align-items: center; z-index: 2000;
+}
+.modal-contenido {
+  position: relative; background-color: var(--card-bg);
+  border: 2px solid var(--primary); border-radius: 12px;
+  padding: 25px 30px; width: 90%; max-width: 450px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+#btnCerrarModal { position: absolute; top: 12px; right: 18px; font-size: 1.8rem; font-weight: bold; color: var(--text); cursor: pointer; }
+#btnCerrarModal:hover { color: #e20a0a; }
+
+#buzon {
+  position: fixed; bottom: 60px; right: 20px; background: #f16ed7;
+  color: white; padding: 36px; font-size: 3rem; border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 1000;
+}
+#buzon::after { content: "😃"; font-size: 3rem; position: absolute; top: -20px; right: -10px; }
+
+#btnTema {
+  position: fixed; top: 10px; right: 10px; padding: 8px 12px;
+  color: #0f010d; background-color: #f0f404; border: none;
+  border-radius: 6px; cursor: pointer; z-index: 1000;
+}
+
+#missatgeError {
+  display: none; position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+  width: min(90vw, 560px); z-index: 3000; background: var(--error-bg);
+  color: var(--error-text); border: 1px solid #f5c6cb; padding: 12px;
+  border-radius: 6px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+#missatgeError.visible { display: block; }
+
+footer {
+  text-align: center; padding: 10px; background-color: #eab6ea;
+  color: #080000; width: 100%; position: fixed; bottom: 0; left: 0;
+}
+
+/* =========================================
+   9. RESPONSIVE (Móvil y Tablet)
+   ========================================= */
+@media (max-width: 768px) {
+  #contenidorCartes { grid-template-columns: 1fr; }
+  #btnMostrarTaula, #btnSaluda, #btnAfegir { width: 90%; }
+  #buzon { padding: 18px; font-size: 2rem; bottom: 70px; right: 15px; }
+  #buzon::after { font-size: 1.8rem; top: -12px; right: -5px; }
+  #taulaCartes th, #taulaCartes td { padding: 8px 6px; font-size: 0.85rem; }
+  .contingut-cell { max-width: 100px; }
+  .dashboard-header { flex-direction: column; text-align: center; }
+}
