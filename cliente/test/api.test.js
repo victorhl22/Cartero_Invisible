@@ -3,13 +3,11 @@ import { carregarCartes, crearCarta, demanarRespostaIA, eliminarCarta } from '..
 
 beforeEach(() => {
     global.fetch = jest.fn();
-    document.body.innerHTML = `
-        <input id="remitent" value="Maria">
-        <input id="destinatari" value="Joan">
-        <input id="personatge" value="Einstein">
-        <textarea id="contingut">Hola!</textarea>
-        <div id="missatgeError"></div>
-    `;
+       document.body.innerHTML = `
+       <input id="remitent" value="Maria">
+       <input id="destinatari" value="Joan">
+       <textarea id="contingut">Hola!</textarea>
+   `;
 });
 
 afterEach(() => jest.restoreAllMocks());
@@ -26,30 +24,48 @@ test('carregarCartes fa un GET amb credencials i retorna les dades', async () =>
 });
 
 test('crearCarta envia les dades, neteja el formulari i guarda el destinatari', async () => {
-    const creada = { id: 1, remitent: 'Maria', destinatari: 'Joan', contingut: 'Hola!' };
-    global.fetch.mockResolvedValue({ ok: true, json: async () => creada });
+    // ... setup del test (mock de fetch, HTML, etc.) ...
+
+    const creada = {
+        id: 1,
+        remitent: 'Maria',
+        destinatari: 'Joan',
+        contingut: 'Hola!',
+        usuari_id: null
+    };
+
+    global.fetch.mockResolvedValueOnce({
+        ok: true,
+        json: async () => creada
+    });
 
     await expect(crearCarta()).resolves.toEqual(creada);
 
+    // ✅ 1. Verifica que fetch se llamó con la URL y body correctos (sin personatge)
     expect(global.fetch).toHaveBeenCalledWith(
         'http://127.0.0.1:8000/cartas',
         expect.objectContaining({
             method: 'POST',
-            credentials: 'include',
-            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
                 remitent: 'Maria',
                 destinatari: 'Joan',
                 contingut: 'Hola!',
-                personatge: 'Einstein',
                 usuari_id: null
-            })
+            }),
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include'
         })
     );
+
+    // ✅ 2. Verifica que el formulario se limpia
     expect(document.querySelector('#remitent').value).toBe('');
     expect(document.querySelector('#destinatari').value).toBe('');
     expect(document.querySelector('#contingut').value).toBe('');
+
+    // ✅ 3. Verifica que se guarda el último destinatario
     expect(localStorage.getItem('ultimDestinatari')).toBe('Joan');
+
+    // ✅ 4. Verifica que se elimina la carta en proceso
     expect(sessionStorage.getItem('cartaEnProces')).toBeNull();
 });
 
